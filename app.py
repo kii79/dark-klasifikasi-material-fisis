@@ -1,3 +1,4 @@
+import glob
 import io
 import os
 import numpy as np
@@ -673,7 +674,7 @@ TUTORIAL_STEPS = [
             <div class="demo-topbar">
                 <div class="demo-dots"><span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span></div>
                 <div class="demo-url">PERAGA LAYAR I • MENU BERANDA</div>
-</div>
+            </div>
             <div class="demo-canvas">
                 <div class="sim-cursor" style="animation: demoPointer1 3.4s infinite ease-in-out;">
                     <div class="sim-cursor-ring"></div><div class="sim-cursor-arrow"></div>
@@ -716,7 +717,7 @@ TUTORIAL_STEPS = [
             </div>
             <div class="demo-canvas">
                 <div class="sim-row">
-                    <div class="sim-input-box">Cari: <span class="sim-typing-text">Aluminium</span></div>
+                    <div class="sim-input-box">Cari: <span class="sim-typing-text">Aluminium</span></div>
                     <span class="sim-pill-flash" style="animation-delay:1.4s;">Unduh Excel (.xlsx)</span>
                 </div>
                 <div class="sim-card-panel" style="font-size:0.75rem;">
@@ -840,11 +841,11 @@ TUTORIAL_STEPS = [
         "step_num": 6,
         "roman": "VI",
         "target_menu": "Panduan & About Us",
-        "judul": "Berkas VI — Metodologi Ilmiah, Evaluasi Model, Galeri Foto & Kuis",
-        "aksi_tombol": "Klik [Panduan & About Us] ❯ Buka Tab Metodologi, Evaluasi Model, Foto & ATH-Bot",
+        "judul": "Berkas VI — Metodologi Ilmiah, Flowchart Sistem, Evaluasi Model & Galeri",
+        "aksi_tombol": "Klik [Panduan & About Us] ❯ Buka Tab Metodologi & Flowchart, Evaluasi Model, Foto & ATH-Bot",
         "instruksi": [
             "1. Klik tombol paling kanan <b>Panduan & About Us</b> pada bilah navigasi.",
-            "2. Buka tab <b>1. Gambaran Proyek, Data & Teori</b> dan <b>2. Konfigurasi, Pelatihan & Evaluasi Model</b> untuk meninjau akurasi model serta Confusion Matrix.",
+            "2. Buka tab <b>1. Gambaran Proyek, Data & Teori</b> untuk melihat diagram alir lengkap (Flowchart), dan tab <b>2. Konfigurasi, Pelatihan & Evaluasi Model</b> untuk meninjau akurasi model serta Confusion Matrix.",
             "3. Buka tab <b>3. Dokumentasi Foto & Screenshot</b> untuk melihat bukti pengembangan, atau uji wawasan pada tab <b>Kuis</b> & <b>Tanya ATH-Bot</b>."
         ],
         "panggung_html": """
@@ -855,7 +856,7 @@ TUTORIAL_STEPS = [
             </div>
             <div class="demo-canvas">
                 <div class="sim-row">
-                    <span class="sim-pill-btn">1. Teori & Data</span>
+                    <span class="sim-pill-btn">1. Teori & Flowchart</span>
                     <span class="sim-pill-flash">2. Evaluasi Model</span>
                     <span class="sim-pill-btn">3. Galeri Foto</span>
                 </div>
@@ -1384,7 +1385,7 @@ if menu == "Beranda":
                 1. Klik tombol <b>Tutorial Interaktif</b> di bilah atas kapan saja untuk meninjau peragaan layar tahap I – VI.<br>
                 2. Buka menu <b>Data Material</b> untuk melihat 200 sampel bawaan atau mengunggah file CSV/Excel Anda.<br>
                 3. Gunakan menu <b>Klasifikasi</b> untuk menguji preset laboratorium, slider sifat fisis, dan melihat faktor penentu AI.<br>
-                4. Buka menu <b>Panduan & About Us</b> untuk melihat dokumentasi metodologi lengkap, evaluasi performa model, dan galeri foto screenshot.
+                4. Buka menu <b>Panduan & About Us</b> untuk melihat dokumentasi metodologi lengkap, diagram alir sistem (Flowchart), evaluasi performa model, dan galeri foto screenshot.
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -1985,19 +1986,19 @@ elif menu == "Simulasi & Grafik":
             st.plotly_chart(fig_k, width="stretch")
 
 # ==============================================================================
-# HALAMAN 6: PANDUAN & ABOUT US (CARA PEMAKAIAN, METODOLOGI, EVALUASI, FOTO & KELOMPOK)
+# HALAMAN 6: PANDUAN & ABOUT US (CARA PEMAKAIAN, METODOLOGI, FLOWCHART, EVALUASI, FOTO & KELOMPOK)
 # ==============================================================================
 elif menu == "Panduan & About Us":
     st.markdown("""
     <div class="section-box">
-        <div class="section-box-title">Tutorial Pemakaian, Dokumentasi Ilmiah Proyek, Evaluasi Model, Galeri Screenshot & Kelompok</div>
-        <div class="section-box-sub">Panduan langkah demi langkah, gambaran proyek, pengolahan data, landasan teori, konfigurasi & evaluasi model, dokumentasi foto, serta profil kelompok Fisika B.</div>
+        <div class="section-box-title">Tutorial Pemakaian, Dokumentasi Ilmiah Proyek, Flowchart Sistem, Evaluasi Model & Kelompok</div>
+        <div class="section-box-sub">Panduan langkah demi langkah, gambaran proyek, diagram alir lengkap, pengolahan data, landasan teori, konfigurasi & evaluasi model, dokumentasi foto, serta profil kelompok Fisika B.</div>
     </div>
     """, unsafe_allow_html=True)
 
     tab_tutorial, tab_metode, tab_eval, tab_foto, tab_about, tab_kamus, tab_kuis, tab_ai = st.tabs([
         "Tutorial Interaktif (Tahap I – VI)",
-        "1. Gambaran Proyek, Data & Teori",
+        "1. Gambaran Proyek, Flowchart & Teori",
         "2. Konfigurasi, Pelatihan & Evaluasi Model",
         "3. Dokumentasi Foto & Screenshot",
         "4. Identitas Kelompok & Lisensi",
@@ -2041,6 +2042,42 @@ elif menu == "Panduan & About Us":
             </div>
         </div>
         """, unsafe_allow_html=True)
+
+        # --- DIAGRAM ALIR LENGKAP SISTEM (FLOWCHART) ---
+        st.markdown("""
+        <div class="blue-card">
+            <div class="cat-title">Diagram Alir Lengkap Sistem (Flowchart)</div>
+            <div class="cat-body">
+                Alur kerja terpadu aplikasi mulai dari inisialisasi <i>session state</i> & dataset 200 spesimen, pop-up tutorial interaktif tahap I–VI, hingga navigasi 6 menu utama laboratorium beserta sub-modul eksperimennya.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        kandidat_fc = [
+            os.path.join(base_dir, "flowchart_sistem.jpg"),
+            os.path.join(base_dir, "flowchart_sistem.png"),
+            os.path.join(base_dir, "Gemini_Generated_Image_eqbmu4eqbmu4eqbm_2.jpg"),
+            os.path.join(base_dir, "Gemini_Generated_Image_eqbmu4eqbmu4eqbm.jpg"),
+        ]
+        kandidat_fc.extend(sorted(glob.glob(os.path.join(base_dir, "*eqbmu4*"))))
+        fc_path = next((p for p in kandidat_fc if os.path.exists(p)), None)
+
+        if fc_path:
+            st.image(
+                Image.open(fc_path),
+                caption="Diagram Alir Lengkap: Laboratorium Klasifikasi Material Berdasarkan Sifat Fisis",
+                width="stretch"
+            )
+            with open(fc_path, "rb") as file_fc:
+                st.download_button(
+                    label="Unduh Diagram Alir Sistem (JPG)",
+                    data=file_fc,
+                    file_name="Flowchart_Laboratorium_Material.jpg",
+                    mime="image/jpeg"
+                )
+        else:
+            st.info("Simpan gambar flowchart dengan nama `flowchart_sistem.jpg` di folder yang sama dengan `app.py` untuk menampilkannya di sini.")
 
         st.markdown("""
         <div class="blue-card">
